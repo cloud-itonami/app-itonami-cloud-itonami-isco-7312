@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7312
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.musicalinstrumentworkshopcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7312")
+  (:iri-base "https://itonami.cloud/ns/musical-instrument-workshop-coordination#")
+
+  (class :musical-instrument-workshop-coordination/WorkshopSession
+    (:extends [:kotoba/Resource])
+    (:implements [:musical-instrument-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :musical-instrument-workshop-coordination/sessionId)
+    (:required [:musical-instrument-workshop-coordination/sessionId :musical-instrument-workshop-coordination/scheduledStart :musical-instrument-workshop-coordination/scheduledEnd :musical-instrument-workshop-coordination/workshopLocation :musical-instrument-workshop-coordination/sessionStatus :musical-instrument-workshop-coordination/orderId :musical-instrument-workshop-coordination/decisionId])
+    (:invariant "A WorkshopSession must transition through scheduled -> active -> completed in strict order; no session may be active without at least one as")
+    (:meaning "governor-gated state machine"))
+
+  (class :musical-instrument-workshop-coordination/CrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:musical-instrument-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :musical-instrument-workshop-coordination/crewId)
+    (:required [:musical-instrument-workshop-coordination/crewId :musical-instrument-workshop-coordination/craftName :musical-instrument-workshop-coordination/specialty :musical-instrument-workshop-coordination/certificationLevel :musical-instrument-workshop-coordination/isAvailable :musical-instrument-workshop-coordination/sessionId])
+    (:invariant "A SupplyOrder cannot reach approved status unless a corresponding GovernorDecision with decisionType 'approve' exists and requiresHumanAppro")
+    (:meaning "approval boundary"))
+
+  (class :musical-instrument-workshop-coordination/InstrumentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:musical-instrument-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :musical-instrument-workshop-coordination/instrumentId)
+    (:required [:musical-instrument-workshop-coordination/instrumentId :musical-instrument-workshop-coordination/instrumentType :musical-instrument-workshop-coordination/makerName :musical-instrument-workshop-coordination/yearOfOrigin :musical-instrument-workshop-coordination/qualityScore :musical-instrument-workshop-coordination/lastTunedAt :musical-instrument-workshop-coordination/sessionId :musical-instrument-workshop-coordination/entryId])
+    (:invariant "Every InstrumentRecord quality update must produce a corresponding AuditLedgerEntry with isVerified true before the next session can referen")
+    (:meaning "audit trail"))
+
+  (class :musical-instrument-workshop-coordination/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:musical-instrument-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :musical-instrument-workshop-coordination/orderId)
+    (:required [:musical-instrument-workshop-coordination/orderId :musical-instrument-workshop-coordination/materialCategory :musical-instrument-workshop-coordination/quantity :musical-instrument-workshop-coordination/estimatedCost :musical-instrument-workshop-coordination/orderStatus])
+    (:invariant "A CrewMember with isAvailable false must not be linked to any WorkshopSession with sessionStatus 'active'.")
+    (:meaning "scheduling invariant"))
+
+  (class :musical-instrument-workshop-coordination/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:musical-instrument-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :musical-instrument-workshop-coordination/decisionId)
+    (:required [:musical-instrument-workshop-coordination/decisionId :musical-instrument-workshop-coordination/decisionType :musical-instrument-workshop-coordination/governorRationale :musical-instrument-workshop-coordination/decidedAt :musical-instrument-workshop-coordination/requiresHumanApproval])
+    (:invariant "Any GovernorDecision with requiresHumanApproval true must remain in 'defer' status until an AuditLedgerEntry records human verification.")
+    (:meaning "human-in-the-loop gate"))
+
+  (class :musical-instrument-workshop-coordination/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:musical-instrument-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :musical-instrument-workshop-coordination/entryId)
+    (:required [:musical-instrument-workshop-coordination/entryId :musical-instrument-workshop-coordination/actionType :musical-instrument-workshop-coordination/actorId :musical-instrument-workshop-coordination/occurredAt :musical-instrument-workshop-coordination/isVerified])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit record capturing state transitions and actions in the workshop coordination system."))
+
+  (relation :musical-instrument-workshop-coordination/sessionAssignedCrew
+    (:from :musical-instrument-workshop-coordination/WorkshopSession)
+    (:to :musical-instrument-workshop-coordination/CrewMember)
+    (:foreign-key :musical-instrument-workshop-coordination/sessionId))
+
+  (relation :musical-instrument-workshop-coordination/sessionCoversInstrument
+    (:from :musical-instrument-workshop-coordination/WorkshopSession)
+    (:to :musical-instrument-workshop-coordination/InstrumentRecord)
+    (:foreign-key :musical-instrument-workshop-coordination/sessionId))
+
+  (relation :musical-instrument-workshop-coordination/orderFulfillsSession
+    (:from :musical-instrument-workshop-coordination/SupplyOrder)
+    (:to :musical-instrument-workshop-coordination/WorkshopSession)
+    (:foreign-key :musical-instrument-workshop-coordination/orderId))
+
+  (relation :musical-instrument-workshop-coordination/governorReviewsDecision
+    (:from :musical-instrument-workshop-coordination/GovernorDecision)
+    (:to :musical-instrument-workshop-coordination/WorkshopSession)
+    (:foreign-key :musical-instrument-workshop-coordination/decisionId))
+
+  (relation :musical-instrument-workshop-coordination/ledgerRecordsAction
+    (:from :musical-instrument-workshop-coordination/AuditLedgerEntry)
+    (:to :musical-instrument-workshop-coordination/InstrumentRecord)
+    (:foreign-key :musical-instrument-workshop-coordination/entryId))
+
+  (action :musical-instrument-workshop-coordination/schedule-workshop-session
+    (:target :musical-instrument-workshop-coordination/WorkshopSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new workshop session with assigned crew and time window, subject to governor approval."))
+
+  (action :musical-instrument-workshop-coordination/assign-crew-to-session
+    (:target :musical-instrument-workshop-coordination/WorkshopSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Links a crew member to an existing workshop session, validating availability and specialty match."))
+
+  (action :musical-instrument-workshop-coordination/approve-supply-order
+    (:target :musical-instrument-workshop-coordination/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a supply order from pending to approved status, gated by the governor decision."))
+
+  (action :musical-instrument-workshop-coordination/record-instrument-quality
+    (:target :musical-instrument-workshop-coordination/InstrumentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the quality score and last-tuned timestamp for an instrument after assessment."))
+
+  (action :musical-instrument-workshop-coordination/escalate-governor-decision
+    (:target :musical-instrument-workshop-coordination/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a governor decision for human-in-the-loop review when automated approval thresholds are exceeded."))
+
+  (action :musical-instrument-workshop-coordination/append-audit-entry
+    (:target :musical-instrument-workshop-coordination/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new immutable entry to the audit ledger recording a state transition or action."))
+
+)
