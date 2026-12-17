@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WorkshopSession } from './WorkshopSession.js';
+import type { Isco7312SchemeEntry } from './Isco7312SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,50 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CrewMember {
+export namespace Isco7312Receipt {
   export type PropertyKeys =
-    | 'certificationLevel'
-    | 'craftName'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'crewId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAvailable'
-    | 'sessionId'
-    | 'specialty'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assignedSessions: $SingleLinkAccessor<WorkshopSession>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7312SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertificationLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificationLevel: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CraftName'
-     */
-    readonly craftName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CrewId'
-     */
-    readonly crewId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,21 +70,39 @@ export namespace CrewMember {
     /**
      *   property status: active
      *
-     *   display name: 'IsAvailable'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isAvailable: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'ReceiptId'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Specialty'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly specialty: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace CrewMember {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CrewMember, CrewMember.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7312Receipt, Isco7312Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CrewMember.Props = keyof CrewMember.Props,
-  > = $Osdk.Instance<CrewMember, OPTIONS, K>;
+    K extends keyof Isco7312Receipt.Props = keyof Isco7312Receipt.Props,
+  > = $Osdk.Instance<Isco7312Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CrewMember.Props = keyof CrewMember.Props,
+    K extends keyof Isco7312Receipt.Props = keyof Isco7312Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CrewMember extends $ObjectTypeDefinition {
+export interface Isco7312Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CrewMember';
-  primaryKeyApiName: 'crewId';
+  apiName: 'Isco7312Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CrewMember.ObjectSet;
-    props: CrewMember.Props;
-    linksType: CrewMember.Links;
-    strictProps: CrewMember.StrictProps;
-    requiredProps: 'crewId';
-    apiName: 'CrewMember';
-    description: 'An individual craftsperson or tuner assigned to workshop sessions.';
-    displayName: 'Crew Member';
+    objectSet: Isco7312Receipt.ObjectSet;
+    props: Isco7312Receipt.Props;
+    linksType: Isco7312Receipt.Links;
+    strictProps: Isco7312Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7312Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7312.';
+    displayName: 'ISCO-7312 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,42 +160,30 @@ export interface CrewMember extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedSessions: $ObjectMetadata.Link<WorkshopSession, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco7312SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'crewId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CertificationLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      certificationLevel: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CraftName'
-       */
-      craftName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CrewId'
-       */
-      crewId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +205,39 @@ export interface CrewMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAvailable'
+       *   display name: 'OntologyVerificationState'
        */
-      isAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'ReceiptId'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Specialty'
+       *   display name: 'RepositoryAnchorId'
        */
-      specialty: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface CrewMember extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CrewMember';
+    rid: 'ri.Isco7312Receipt';
     status: 'ACTIVE';
-    titleProperty: 'crewId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CrewMember = {
+export const Isco7312Receipt = {
   type: 'object',
-  apiName: 'CrewMember',
+  apiName: 'Isco7312Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'crewId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CrewMember',
+    rid: 'ri.Isco7312Receipt',
   },
-} satisfies CrewMember & { internalDoNotUseMetadata: { rid: string } } as CrewMember;
+} satisfies Isco7312Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7312Receipt;
