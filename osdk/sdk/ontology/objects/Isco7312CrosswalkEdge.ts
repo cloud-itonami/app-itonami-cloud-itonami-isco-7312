@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CrewMember } from './CrewMember.js';
-import type { InstrumentRecord } from './InstrumentRecord.js';
-import type { SupplyOrder } from './SupplyOrder.js';
-import type { GovernorDecision } from './GovernorDecision.js';
+import type { Isco7312ConceptNode } from './Isco7312ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WorkshopSession {
+export namespace Isco7312CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'decisionId'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'orderId'
-    | 'scheduledEnd'
-    | 'scheduledStart'
-    | 'sessionId'
-    | 'sessionStatus'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'workshopLocation';
+    | 'validationDigest';
 
   export interface Links {
-    readonly crewMembers: CrewMember.ObjectSet;
-    readonly fulfillingOrders: $SingleLinkAccessor<SupplyOrder>;
-    readonly governorDecisions: $SingleLinkAccessor<GovernorDecision>;
-    readonly instruments: InstrumentRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7312ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +58,9 @@ export namespace WorkshopSession {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly decisionId: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace WorkshopSession {
     /**
      *   property status: active
      *
-     *   display name: 'OrderId'
+     *   display name: 'MappingRelation'
      */
-    readonly orderId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledEnd'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly scheduledEnd: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStart'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledStart: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly sessionId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionStatus'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly sessionStatus: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,44 +121,38 @@ export namespace WorkshopSession {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WorkshopLocation'
-     */
-    readonly workshopLocation: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WorkshopSession, WorkshopSession.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7312CrosswalkEdge, Isco7312CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WorkshopSession.Props = keyof WorkshopSession.Props,
-  > = $Osdk.Instance<WorkshopSession, OPTIONS, K>;
+    K extends keyof Isco7312CrosswalkEdge.Props = keyof Isco7312CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7312CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WorkshopSession.Props = keyof WorkshopSession.Props,
+    K extends keyof Isco7312CrosswalkEdge.Props = keyof Isco7312CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WorkshopSession extends $ObjectTypeDefinition {
+export interface Isco7312CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WorkshopSession';
-  primaryKeyApiName: 'sessionId';
+  apiName: 'Isco7312CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WorkshopSession.ObjectSet;
-    props: WorkshopSession.Props;
-    linksType: WorkshopSession.Links;
-    strictProps: WorkshopSession.StrictProps;
-    requiredProps: 'sessionId';
-    apiName: 'WorkshopSession';
-    description: 'A scheduled workshop session where instrument-making or tuning work is performed by a crew.';
-    displayName: 'Workshop Session';
+    objectSet: Isco7312CrosswalkEdge.ObjectSet;
+    props: Isco7312CrosswalkEdge.Props;
+    linksType: Isco7312CrosswalkEdge.Links;
+    strictProps: Isco7312CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7312CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7312 concepts to external registries.';
+    displayName: 'ISCO-7312 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,21 +160,30 @@ export interface WorkshopSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      crewMembers: $ObjectMetadata.Link<CrewMember, true>;
-      fulfillingOrders: $ObjectMetadata.Link<SupplyOrder, false>;
-      governorDecisions: $ObjectMetadata.Link<GovernorDecision, false>;
-      instruments: $ObjectMetadata.Link<InstrumentRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco7312ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sessionId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,9 +193,9 @@ export interface WorkshopSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      decisionId: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +217,33 @@ export interface WorkshopSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OrderId'
+       *   display name: 'MappingRelation'
        */
-      orderId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledEnd'
+       *   display name: 'OntologyVerificationState'
        */
-      scheduledEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStart'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'TargetConceptCode'
        */
-      sessionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionStatus'
+       *   display name: 'TargetSchemeCode'
        */
-      sessionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,28 +256,22 @@ export interface WorkshopSession extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WorkshopLocation'
-       */
-      workshopLocation: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.WorkshopSession';
+    rid: 'ri.Isco7312CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'sessionId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WorkshopSession = {
+export const Isco7312CrosswalkEdge = {
   type: 'object',
-  apiName: 'WorkshopSession',
+  apiName: 'Isco7312CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sessionId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WorkshopSession',
+    rid: 'ri.Isco7312CrosswalkEdge',
   },
-} satisfies WorkshopSession & { internalDoNotUseMetadata: { rid: string } } as WorkshopSession;
+} satisfies Isco7312CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7312CrosswalkEdge;
